@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="calculater.css">
+    <style>
+        .clculater{
+            background-image: url(https://tse1.mm.bing.net/th/id/OIP.m4Hx5y4QTvLurwHsGSV3FAHaE7?r=0&cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3);
+        }
+    </style>
+</head>
+<body>
+    <div class="clculater">  
+        
+        <input type="text" id="display" readonly>
+        <div class ="buttons">
+        <button class="button" onclick="main = main + '1'; 
+        document.querySelector('#display').value = main;">1</button>
+        <button class="button" onclick="main = main + '2'; 
+        document.querySelector('#display').value = main;">2</button>
+
+        <button class="button" onclick="main = main + '3'; 
+        document.querySelector('#display').value = main;">3</button>
+
+        <button class="button" onclick="main = main + '4'; 
+        document.querySelector('#display').value = main;">4</button>
+
+        <button class="button" onclick="main = main + '5'; 
+        document.querySelector('#display').value = main;">5</button>
+
+        <button class="button" onclick="main = main + '6'; 
+        document.querySelector('#display').value = main;">6</button>
+
+        <button class="button" onclick="main = main + '7'; 
+        document.querySelector('#display').value = main;">7</button>
+
+        <button class="button" onclick="main = main + '8'; 
+        document.querySelector('#display').value = main;">8</button>
+
+        <button class="button" onclick="main = main + '9'; 
+        document.querySelector('#display').value = main;">9</button>
+
+        <button class="button" onclick="main = main + '+'; 
+        document.querySelector('#display').value = main;">+</button>
+
+        <button class="button" onclick="main = main + '-'; 
+        document.querySelector('#display').value = main;">-</button>
+
+        <button class="button" onclick="main = main + '/'; 
+        document.querySelector('#display').value = main;">/</button>
+
+        <button class="button" onclick="main = main + '*'; 
+        document.querySelector('#display').value = main;">*</button>
+
+        <button class="button" onclick="main = main + '0'; 
+        document.querySelector('#display').value = main;">0</button>
+
+        <button class="button" onclick="main = main + '.'; 
+        document.querySelector('#display').value = main;">.</button>
+
+       <button class="button" onclick="main = '';  
+       document.querySelector('#display').value = main;">c</button>
+
+      <button class="button" onclick="
+      let result = eval(main);
+      main = result;  
+        document.querySelector('#display').value = main;" >=</button>
+    </div>
+    </div>
+
+    <script>
+        let main = '';
+        document.querySelector('#display').value = main;
+    </script> 
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+     #contactForm {
+        width: 17%;
+        height: 330px;
+        background-color: red;
+        margin: auto;
+        margin-top: 250px;
+        border: 40px solid blue;
+    }
+    button{
+        color: black;
+        background-color: white;
+    }
+    #loo{
+        width: 150px;
+        margin-left: 50px;
+        
+    }
+    #loo:hover{
+        width: 170px;
+        color:red;
+        background-color:lawngreen ;
+    }
+   
+    *{
+        font-size: 20px;
+    }
+
+</style>   
+<body>
+    <form  id="contactForm">
+  <label for="Username" >Enter Username:</label>
+  <input type="text" id="text" required><br><br>
+  <label for="Password" >Enter password:</label> 
+  <input type="password" id="password" required><br><br>
+        
+  <div id="captchaContainer">
+
+    <span id="captcha"></span>
+    <button type="button" id="refreshCaptcha">Refresh CAPTCHA</button><br><br>
+  </div>
+  
+  <label for="captchaInput" >Enter CAPTCHA:</label>
+  <input type="text" id="captchaInput" required><br><br>
+  <button id="loo" type="submit">Submit</button>
+</form>
+
+<div id="message"></div> 
+  <script>
+    
+    function generateCaptcha() {
+        
+             
+   
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let captcha = '';
+    for (let i = 0; i < 6; i++) {
+      captcha += characters.charAt(Math.floor(Math.random() * characters.length));
+    }
+    return captcha;
+  }
+
+  function displayCaptcha() {
+    const captchaText = generateCaptcha();
+    document.getElementById('captcha').textContent = captchaText;
+    return captchaText;
+  }
+  let currentCaptcha = displayCaptcha();
+
+  // Refresh CAPTCHA
+  document.getElementById('refreshCaptcha').addEventListener('click', function() {
+    currentCaptcha = displayCaptcha();
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(event) {
+  event.preventDefault(); // Prevent default form submission
+  const userInput = document.getElementById('captchaInput').value;
+
+  if (userInput === currentCaptcha) {
+    document.getElementById('message').textContent = 'Congratulations successfully.Form submitted!';
+    alert("Congratulations successfully.Form submitted!");
+    // You can proceed with form submission here (e.g., send form data)
+  } else {
+    document.getElementById('message').textContent = 'Incorrect CAPTCHA. Please try again.';
+  }  
+
+
+ 
+});
+
+  </script>
+    </body>
+</html>
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  
+  <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: red;
+    font-family: Arial, sans-serif;
+  }
+  
+  .calculator {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    background-image: url(https://tse1.mm.bing.net/th/id/OIP.m4Hx5y4QTvLurwHsGSV3FAHaE7?r=0&cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3);
+  }
+  
+  #display {
+    height: 40px;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    text-align: right;
+    padding-right: 10px;
+  }
+  
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  
+  button {
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+      <button onclick="allNumber('1')">1</button>
+      <button onclick="allNumber('2')">2</button>
+      <button onclick="allNumber('3')">3</button>
+      <button onclick="allNumber('+')">+</button>
+      <button onclick="allNumber('4')">4</button>
+      <button onclick="allNumber('5')">5</button>
+      <button onclick="allNumber('6')">6</button>
+      <button onclick="allNumber('-')">-</button>
+      <button onclick="allNumber('7')">7</button>
+      <button onclick="allNumber('8')">8</button>
+      <button onclick="allNumber('9')">9</button>
+      <button onclick="allNumber('*')">*</button>
+      <button onclick="allNumber('0')">0</button>
+      <button onclick="allNumber('/')">/</button> 
+      <button onclick="Result()">=</button>
+      <button onclick="clean('')">C</button>
+    </div>
+  </div>
+  <script>
+    function allNumber(number) {
+  const a = document.getElementById('display');
+   display.value += number;
+}
+
+function clean() {
+  const a = document.getElementById('display');
+  display.value = '';
+}
+ 
+function Result() {
+  const a = document.getElementById('display');
+  display.value = eval(display.value);
+}
+
+  </script>
+</body>
+</html>
+ 
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+<form id="myform">
+    <label for="name">name:</label>
+    <input type="text" name="name" id="name">
+    <br>
+    <label for="email">Email:</label>
+    <input type="email" name="email" id="email">
+    <br>
+    <input type="submit" value="submit">
+</form>
+<script>
+ document.getElementById("myform").addEventListener("submit", 
+ function(event) {
+    event.preventDefault();
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    document.write("Name:" + name + ",Email:" +email);
+ });
+</script>
+    
+</body>
+</html>
+
+
+
+
+
+
+ 
